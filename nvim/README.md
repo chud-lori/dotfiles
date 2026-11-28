@@ -355,6 +355,7 @@ What that file does, and why:
 | Setting | Reason |
 |---------|--------|
 | `vim.fs.root(0, { "gradlew", ".git", "mvnw" })` | The marker list nvim-jdtls recommends. |
+| `<cache>` is `stdpath("cache")/jdtls/<project>-<hash>` | The path hash keeps two checkouts with the same directory name apart. |
 | `-configuration <cache>/config` | Without it every project shares Mason's own config directory. |
 | `-data <cache>/workspace` | The index must live outside the repository. |
 | `-Xms1g` / `-Xmx2g` | A large Java repository exhausts the default heap. |
@@ -368,6 +369,8 @@ large project, which the nvim-jdtls README calls out directly.
 The first file opened in a project triggers a full Gradle or Maven import and
 will be slow. Later sessions read the cached workspace. Do not disable the
 import to speed it up: it is how dependencies resolve.
+
+Nothing starts when `jdtls` is not installed. Run `:MasonToolsInstall` to get it.
 
 ### Change Language Tooling
 

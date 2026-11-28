@@ -10,7 +10,8 @@ if not root_dir then
     return
 end
 
-local project_name = vim.fn.fnamemodify(root_dir, ":p:h:t")
+-- The hash keeps two checkouts with the same directory name apart.
+local project_name = vim.fn.fnamemodify(root_dir, ":p:h:t") .. "-" .. string.sub(vim.fn.sha256(root_dir), 1, 8)
 local jdtls_cache = vim.fn.stdpath("cache") .. "/jdtls/" .. project_name
 
 -- Without -configuration every project shares Mason's config directory.
