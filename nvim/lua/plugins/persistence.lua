@@ -11,5 +11,9 @@ return {
   },
   config = function(_, opts)
     require("persistence").setup(opts)
+    -- Only save a session in project mode, so a bare file or plain nvim never overwrites one.
+    if not vim.g.nvim_project_mode then
+      require("persistence").stop()
+    end
   end,
 }
