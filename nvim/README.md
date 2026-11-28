@@ -273,6 +273,12 @@ Leader key: `Space`
 |--------|--------|
 | `<leader>/` | Toggle comment |
 | `<leader>mp` | Toggle Markdown render |
+| `<leader>cf` | Format the buffer without saving it |
+| `mj` / `mk` | Move the line, or the visual selection, down / up |
+
+Formatting also runs on every save. `<leader>cf` is for formatting without
+writing the file, and it always formats the whole buffer: prettier has no
+range support, so a visual selection would be ignored.
 
 ### LSP
 
@@ -342,6 +348,8 @@ Common places to tweak:
 - `lua/plugins/persistence.lua`: session restore behavior for project workspaces
 
 Plain `nvim` opens only the Alpha welcome dashboard and does not restore project state. When opening a directory with `nvim .`, the config treats it as a project workspace: it changes Neovim's cwd to that directory, restores any saved session for that cwd, opens NvimTree, and shows the Alpha dashboard when there is no saved file state.
+
+Sessions are only saved in this project mode. Plain `nvim`, `nvim file`, or several arguments never write a session, so opening a file from inside a project does not replace that project's saved buffers.
 
 ### Java
 
