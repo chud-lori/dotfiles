@@ -1,7 +1,7 @@
 -- jdtls is started from ftplugin rather than an autocmd because that is where
 -- nvim-jdtls documents it, and the plugin's own troubleshooting assumes it.
 local jdtls_ok, jdtls = pcall(require, "jdtls")
-if not jdtls_ok then
+if not jdtls_ok or vim.fn.executable("jdtls") == 0 then
     return
 end
 
